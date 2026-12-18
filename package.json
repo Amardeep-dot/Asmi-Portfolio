@@ -1,0 +1,1 @@
+{"name":"asmi-portfolio","private":true,"type":"module","scripts":{"build":"python3 scripts/build.py","dev":"node scripts/preview.mjs","test":"node scripts/test.mjs"}}

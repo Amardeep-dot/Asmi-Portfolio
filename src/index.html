@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e2a"><meta name="description" content="Asmi — creative strategist, customer executive, graphic designer and social media marketer.">
+<title>Asmi — Ideas, given form.</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+<a href="#home" class="wordmark" aria-label="Asmi home">asmi<span>.</span></a>
+<nav id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<a href="#contact" class="nav-cta">Let's talk <span>✳</span></a>
+<button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+</header>
+<main>
+<section id="home" class="hero">
+<div class="hero-picture" aria-hidden="true"></div><div class="cloudscape" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-glitch" aria-hidden="true"></div><div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-content">
+<div class="eyebrow hero-eyebrow"><span class="signal"></span> Creative strategy · Design · Marketing</div>
+<h1>Ideas,<br>given <em>form.</em></h1>
+<p>Hi, I'm Asmi. I connect creative thinking with thoughtful design, meaningful content and marketing that speaks to people.</p>
+<div class="hero-actions"><a class="button lime" href="#work">Explore my work</a><a class="button glass" href="#contact">Hire me</a></div>
+</div>
+
+<a class="scroll-cue" href="#work"><span></span> Scroll to explore</a>
+</section>
+<section id="work" class="work section">
+<div class="work-intro reveal"><div class="eyebrow dark-label">Selected work</div><div class="section-row"><h2>Thinking.<br><em>Making.</em></h2><p>Ideas brought to life through strategy, visuals and experiences. Explore the thinking behind the work.</p></div></div>
+<div class="filter-row" id="filters" aria-label="Filter projects"></div>
+<div id="projectStack" class="project-stack" aria-live="polite"><p class="muted">Loading projects…</p></div>
+</section>
+<section class="about section" id="about">
+<div class="about-top reveal"><span class="eyebrow">The person behind the work</span><span class="star">✳</span></div>
+<div class="about-grid">
+<div class="portrait-wrap reveal"><img src="/asmi.webp" alt="Asmi wearing a brown hat" loading="lazy"><div class="portrait-caption"><span>ASMI</span><span>Creative / Marketing</span></div></div>
+<div class="about-copy"><h2 class="reveal">Hi, I'm <em>Asmi.</em></h2><p class="word-reveal" data-word-reveal>I believe the most powerful creative work starts with understanding people. I bring strategy and design together to help brands tell their stories, spark conversations and create meaningful connections.</p><p class="reveal about-small">From campaign concepts to visual identity, social content and customer communication, I enjoy turning complex ideas into experiences that feel clear, purposeful and human.</p><div class="reveal about-actions"><a href="#contact" class="button lime">Contact me</a><a id="resumeLink" class="underlink" hidden target="_blank" rel="noopener">View résumé</a></div></div>
+</div>
+<div class="skill-strip" aria-label="Core strengths"><span>STRATEGY</span><b>✳</b><span>CREATIVE DIRECTION</span><b>✳</b><span>DESIGN</span><b>✳</b><span>CONTENT</span><b>✳</b><span>CLIENT RELATIONS</span></div>
+</section>
+<section id="services" class="services section"><div class="section-row reveal"><div><span class="eyebrow dark-label">Expertise & services</span><h2>Good work.<br><em>Good people.</em></h2></div><p>I help brands move from idea to execution — with clarity, care and a creative point of view.</p></div>
+<div class="service-list" id="serviceList">
+</div>
+<div class="process reveal"><div><span class="eyebrow">How I work</span><h3>From idea to impact.</h3></div><div class="process-steps"><span>Discover</span><i>·</i><span>Strategize</span><i>·</i><span>Create</span><i>·</i><span>Execute</span><i>·</i><span>Optimize</span></div></div>
+</section>
+<footer id="contact" class="contact">
+<div class="flower-bg" aria-hidden="true"></div><div class="footer-shade" aria-hidden="true"></div><canvas id="flowerCanvas" aria-hidden="true"></canvas>
+<div class="contact-content reveal">
+<span class="eyebrow">Let's grow something together</span><h2>Good things<br>begin with <em>hello.</em></h2><p>Looking for a creative mind for your team or your next project? Let's talk.</p>
+<div class="contact-action" id="contactAction"></div>
+<div class="socials" id="socials" aria-label="Social media"></div>
+<p class="social-note" id="socialNote"></p>
+<small class="petal-hint">Move or tap the meadow to make it bloom.</small>
+</div>
+<div class="footer-bottom"><a class="wordmark" href="#home">asmi<span>.</span></a><span>© <span id="year"></span> Asmi</span><button id="adminOpen" class="admin-link">Admin login</button><a class="top-link" href="#home">Back to top ↑</a></div>
+</footer>
+</main>
+<dialog id="caseDialog" class="case-dialog"><div class="dialog-body"><button class="close" aria-label="Close project">×</button><div id="caseContent"></div></div></dialog>
+<dialog id="adminDialog" class="admin-dialog"><div class="dialog-body"><button class="close" aria-label="Close editor">×</button><div id="adminContent"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body></html>
