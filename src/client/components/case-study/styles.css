@@ -4,13 +4,13 @@ dialog {
   border: 0;
   padding: 0;
   border-radius: 24px;
-  background: var(--panel);
+  background: #f6f6ec;
   color: var(--ink);
-  box-shadow: 0 20px 90px var(--shadow);
+  box-shadow: 0 20px 90px #0007;
   overflow: auto;
 }
 dialog::backdrop {
-  background: var(--dimmer);
+  background: #0e1c22a8;
   backdrop-filter: blur(5px);
 }
 .dialog-body {
@@ -21,58 +21,52 @@ dialog::backdrop {
   position: absolute;
   right: 16px;
   top: 16px;
-  border: 1px solid var(--field-line);
-  background: var(--panel);
-  color: var(--ink);
-  height: 44px;
+  border: 1px solid #a7b8ad;
+  background: #f6f6ec;
+  color: #14252b;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  padding: 0;
-  min-height: 44px;
-  width: 44px;
   font-size: 27px;
   z-index: 2;
 }
 .dialog-body h2 {
   font: 400 clamp(29px, 5vw, 54px) / 1.1 var(--serif);
   letter-spacing: -0.05em;
-  margin: 16px 44px 16px 0;
+  margin: 15px 42px 14px 0;
 }
 .dialog-body h3 {
   font-size: 18px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 .dialog-body p {
   line-height: 1.65;
   margin-bottom: 16px;
-  color: var(--muted);
+  color: #4b5a56;
 }
 .case-visual {
   height: 310px;
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
-  margin: 24px 0;
-  background: var(--forest);
+  border-radius: 18px;
+  margin: 25px 0;
+  background: #264333;
 }
 .case-visual img {
   height: 100%;
   object-fit: cover;
 }
-.case-detail {
-  margin-block: 20px;
-  border-radius: var(--radius);
-}
 .case-section {
-  margin-top: 24px;
+  margin-top: 22px;
 }
 .case-dialog .demo-tag {
   margin: 0;
 }
 @media (max-width: 640px) {
   .dialog-body {
-    padding: 24px 16px;
+    padding: 24px 18px;
   }
   .case-visual {
     height: 235px;

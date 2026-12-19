@@ -25,3 +25,4 @@ export function safeUrl(value) {
 }
 export const icon = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
 export const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

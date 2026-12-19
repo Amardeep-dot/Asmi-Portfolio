@@ -5,9 +5,13 @@ export function initServices() {
   const list = $('#serviceList');
   list.innerHTML = services
     .map((service, index) => {
-      const [title, description, deliverables] = service;
+      const [, title, description, deliverables] = service;
+      const number = String(index + 1).padStart(2, '0');
       return (
         '<article class="service-item">' +
+        '<span class="service-number" aria-hidden="true">' +
+        number +
+        '</span>' +
         '<div class="service-body"><h3>' +
         esc(title) +
         '</h3><p>' +
@@ -18,7 +22,7 @@ export function initServices() {
         '<div class="deliverables">' +
         deliverables.map((item) => '<span>' + esc(item) + '</span>').join('') +
         '</div></div></div>' +
-        '<button class="service-toggle" aria-label="Deliverables for ' +
+        '<button class="service-toggle" aria-label="Show deliverables for ' +
         esc(title) +
         '" aria-expanded="false" aria-controls="service-' +
         index +

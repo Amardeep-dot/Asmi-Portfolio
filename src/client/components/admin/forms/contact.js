@@ -23,7 +23,7 @@ export function contactForm(contact = {}) {
     '<label>Résumé URL (optional)<input type="url" name="resume" placeholder="https://…" value="' +
     esc(contact.resume) +
     '"></label>' +
-    '<p class="form-note">Clear a field to hide that link. A WhatsApp number in a public link is visible to visitors.</p>' +
+    '<p class="form-note">Empty fields are not linked. For WhatsApp, use a click-to-chat URL (https://wa.me/ followed by the country code and number).</p>' +
     '<p class="form-error" role="alert"></p><div class="form-actions"><button type="submit" class="button solid">Save contact details</button></div></form>'
   );
 }
@@ -35,7 +35,7 @@ export function bindContactForm(root, onSave) {
     button.disabled = true;
     $('.form-error', form).textContent = '';
     try {
-      await onSave({ ...Object.fromEntries(new FormData(form)), profilesConfigured: true });
+      await onSave(Object.fromEntries(new FormData(form)));
     } catch (error) {
       $('.form-error', form).textContent = error.message;
       button.disabled = false;

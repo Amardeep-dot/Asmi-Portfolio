@@ -8,22 +8,18 @@ Each folder under `src/client/components/` owns its own template, presentation s
 
 Component responsibilities:
 
-| Component  | Responsibility                                                      |
-| ---------- | ------------------------------------------------------------------- |
-| navigation | Floating links, compact menu, active anchors and keyboard dismissal |
-| hero       | Mountain scene with animated clouds and wind                        |
-| showcase   | Featured project, swipe and previous/next controls                  |
-| projects   | Filterable case study index                                         |
-| about      | Portrait, professional experience, training and contact             |
-| services   | Kanit typography, expertise list, deliverables                      |
-| contact    | Wildflower meadow, petals, configured social and contact links      |
-| case-study | Accessible project dialog                                           |
-| admin      | Authentication, dashboard and isolated project/contact forms        |
-| toast      | Transient interaction status                                        |
-
-## Shared motion
-
-`core/motion.js` schedules visible canvases with one animation clock and pauses when the page is hidden. It caps backing buffers and handles pointer input, reduced motion, and manual pause. `core/meadow.js` draws the outdoor scenes. `core/scroll.js` batches scroll and resize events and controls the transition into About.
+| Component  | Responsibility                                                 |
+| ---------- | -------------------------------------------------------------- |
+| navigation | Sticky command dock, active anchors, pointer spring            |
+| hero       | Landscape, canvas portrait, subtle cloud and pointer motion    |
+| showcase   | Two-row scroll-linked gallery fed by the portfolio state       |
+| projects   | Filters, case-study cards, responsive sticky layering          |
+| about      | Portrait, professional introduction, word reveal               |
+| services   | Kanit typography, expertise list, deliverables                 |
+| contact    | Wildflower meadow, petals, configured social and contact links |
+| case-study | Accessible project dialog                                      |
+| admin      | Authentication, dashboard and isolated project/contact forms   |
+| toast      | Transient interaction status                                   |
 
 ## Data flow
 

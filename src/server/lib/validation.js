@@ -47,10 +47,7 @@ export function cleanContent(input) {
   });
   if (new Set(projects.map((project) => project.id)).size !== projects.length)
     throw new Error('Duplicate project identifiers.');
-  const contact = {
-    profilesConfigured: input.contact?.profilesConfigured === true,
-    email: text(input.contact?.email, 320),
-  };
+  const contact = { email: text(input.contact?.email, 320) };
   if (contact.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email))
     throw new Error('Invalid contact email.');
   for (const key of links)

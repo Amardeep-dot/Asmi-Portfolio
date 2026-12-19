@@ -1,15 +1,31 @@
-<section id="home" class="hero landscape" aria-labelledby="hero-title">
-  <div class="scenery" aria-hidden="true">
-    <div class="cloud far"></div>
-    <div class="cloud near"></div>
-  </div>
-  <canvas class="breeze" aria-hidden="true"></canvas>
-  <div class="hero-content reveal">
-    <h1 id="hero-title">Asmi Paswan</h1>
-    <p>I design brand identities and plan campaigns for social media.</p>
-    <div class="actions">
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="hero-picture" aria-hidden="true"></div>
+  <div class="cloudscape" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <figure
+    class="portrait-stage"
+    role="img"
+    aria-label="Animated ASCII illustration of Asmi sitting on a mountain meadow and working on her laptop"
+  >
+    <img
+      class="portrait-fallback"
+      src="/assets/hero/asmi-seated.webp"
+      alt=""
+      fetchpriority="high"
+    />
+    <canvas id="livingPortrait" aria-hidden="true"></canvas>
+  </figure>
+  <div class="hero-content">
+    <p class="eyebrow hero-eyebrow">Creative strategy · Design · Marketing</p>
+    <h1 id="hero-title">Ideas,<br />given <em>form.</em></h1>
+    <p class="hero-intro">
+      Hi, I'm Asmi. I connect creative thinking with thoughtful design, meaningful content and
+      marketing that speaks to people.
+    </p>
+    <div class="hero-actions">
       <a class="button lime" href="#work">Explore my work</a>
-      <a class="button glass" href="#contact">Get in touch</a>
+      <a class="button glass" href="#contact">Hire me</a>
     </div>
   </div>
+  <a class="scroll-cue" href="#work"><span aria-hidden="true"></span> Scroll to explore</a>
 </section>

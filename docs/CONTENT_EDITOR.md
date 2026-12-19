@@ -10,6 +10,6 @@ Use **Edit** to update an existing project and **Remove** to delete its record f
 
 ## Contact & links
 
-Add a public-facing email, LinkedIn, Instagram, X/Twitter, WhatsApp link and optional résumé URL. Existing non-empty links take precedence. Older records with blank fields use the public LinkedIn, Instagram and WhatsApp defaults in `src/client/data/socials.js`. Saving Contact & links sets `profilesConfigured` so clearing a field hides that button across reloads. A number-based WhatsApp link exposes the number in the page and repository. Removing the button in the editor does not erase published source history. Use only verified links and authorized professional images. Never upload credentials or confidential client work.
+Add a public-facing email, LinkedIn, Instagram, X/Twitter, WhatsApp link and optional résumé URL. Missing links are visible as not configured rather than pointing to unrelated accounts. Use only verified links and authorized professional images. Never upload credentials or confidential client work.
 
 Before public release, replace all sample concepts with genuine projects, supply accurate contact details and review the site on mobile.

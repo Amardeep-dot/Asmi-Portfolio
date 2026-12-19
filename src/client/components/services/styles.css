@@ -1,76 +1,181 @@
 .services {
-  background: var(--mist);
+  background: #fff;
+  color: #111;
+  padding: 70px 5% 95px;
+}
+.services-header {
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto 100px;
+}
+.services-header h2 {
+  font: 900 clamp(70px, 12.1vw, 170px) / 0.82 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.008em;
+  color: #111;
 }
 .service-list {
-  margin-top: 48px;
+  width: min(100%, 1060px);
+  margin: auto;
 }
 .service-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: clamp(116px, 14vw, 192px) 1fr 42px;
+  align-items: start;
   gap: 16px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid #d9d9d9;
+  padding: 42px 0;
 }
-.service-item:last-child {
-  border-bottom: 1px solid var(--line);
+.service-item:first-child {
+  padding-top: 0;
+}
+.service-number {
+  font: 900 clamp(70px, 9vw, 136px) / 0.8 var(--display);
+  letter-spacing: -0.025em;
+  display: block;
 }
 .service-body h3 {
-  font: 600 clamp(24px, 3vw, 46px) / 1.14 var(--display);
-  letter-spacing: -0.03em;
+  font: 600 clamp(24px, 2.4vw, 35px) / 1.1 var(--display);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
 }
-.service-body p {
-  margin-top: 12px;
-  color: var(--muted);
-  max-width: 66ch;
-  font-size: clamp(16px, 1.3vw, 20px);
+.service-body > p {
+  font: 400 clamp(17px, 1.45vw, 21px) / 1.65 var(--display);
+  color: #6a6a6a;
+  max-width: 720px;
 }
-.service-toggle span {
-  font: 400 28px/1 var(--font);
-  transition: rotate 0.3s;
+.service-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #bbb;
+  font: 400 26px/1 var(--display);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  margin-top: 2px;
 }
-.open .service-toggle span {
-  rotate: 45deg;
-}
-.open .service-toggle {
-  color: var(--lime);
-  background-color: var(--forest);
+.service-toggle:hover,
+.service-item.open .service-toggle {
+  background: #111;
+  color: #fff;
+  transform: rotate(45deg);
 }
 .service-details {
   display: grid;
   grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.4s var(--ease),
-    visibility 0.4s;
+  transition: grid-template-rows 0.3s;
 }
-.open .service-details {
+.service-item.open .service-details {
   grid-template-rows: 1fr;
-  visibility: visible;
 }
 .deliverables {
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  gap: 8px;
+  min-height: 0;
+}
+.service-item.open .deliverables {
+  padding-top: 15px;
 }
 .deliverables span {
-  margin-top: 16px;
-  font-weight: 600;
+  font: 400 14px/1.3 var(--display);
+  border: 1px solid #bbb;
+  border-radius: 99px;
+  padding: 6px 12px;
 }
-@media (max-width: 620px) {
-  .service-body {
-    display: contents;
-  }
-  .service-body p,
-  .service-details {
-    grid-column: 1/-1;
-  }
-  .service-toggle {
-    grid-column: 2;
-    grid-row: 1;
+.process {
+  width: min(100%, 1060px);
+  margin: 60px auto 0;
+  border: 1px solid #dedede;
+  border-radius: 20px;
+  color: #111;
+  padding: 30px;
+  display: flex;
+  gap: 25px;
+  justify-content: space-between;
+  align-items: center;
+}
+.process h3 {
+  font: 600 30px/1.2 var(--display);
+  margin-top: 7px;
+}
+.process .eyebrow {
+  color: #777;
+}
+.process-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font: 400 17px/1.6 var(--display);
+}
+.process-steps i {
+  color: #999;
+}
+@media (max-width: 820px) {
+  .services-header {
+    margin-bottom: 60px;
   }
   .service-item {
-    align-items: center;
-    gap: 8px;
+    grid-template-columns: 110px 1fr 38px;
+    gap: 15px;
+    padding: 30px 0;
+  }
+  .service-number {
+    font-size: 92px;
+  }
+  .process {
+    display: block;
+  }
+  .process-steps {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 640px) {
+  .services {
+    padding: 64px 5%;
+  }
+  .services-header {
+    margin-bottom: 48px;
+  }
+  .services-header h2 {
+    font-size: clamp(57px, 14vw, 98px);
+  }
+  .service-item {
+    grid-template-columns: 65px 1fr 34px;
+    gap: 10px;
+    padding: 25px 0;
+  }
+  .service-number {
+    font-size: 58px;
+  }
+  .service-body h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .service-body > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .service-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 24px;
+  }
+  .process {
+    padding: 22px;
+    margin-top: 40px;
+  }
+  .process h3 {
+    font-size: 27px;
+  }
+  .process-steps {
+    font-size: 15px;
   }
 }

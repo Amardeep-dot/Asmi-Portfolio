@@ -4,7 +4,7 @@ export function art(p, type) {
   const copy = {
     bloom: {
       primary: ['BOTANICAL LIFESTYLE', 'bloom.', 'Rooted in nature.'],
-      secondary: ['VISUAL IDENTITY', 'bloom', 'Colour & form'],
+      secondary: ['VISUAL IDENTITY', 'bloom', '01 / colour & form'],
       tertiary: ['BRAND SYSTEM', 'grow.', 'Concept direction'],
     },
     forma: {
@@ -18,20 +18,20 @@ export function art(p, type) {
       tertiary: ['PROMOTION', 'Go further.', 'Campaign direction'],
     },
   }[theme];
-  const lines = copy?.[type] ?? [p.category, p.title, 'Project preview'];
+  const x = copy?.[type] ?? [p.category, p.title, 'Project preview'];
   return (
     '<div class="art ' +
     theme +
     ' ' +
     type +
     '"><div class="art-content"><small>' +
-    esc(lines[0]) +
+    esc(x[0]) +
     '</small><strong class="' +
     (type === 'primary' ? '' : 'small-type') +
     '">' +
-    esc(lines[1]) +
+    esc(x[1]) +
     '</strong><small>' +
-    esc(lines[2]) +
+    esc(x[2]) +
     '</small></div></div>'
   );
 }

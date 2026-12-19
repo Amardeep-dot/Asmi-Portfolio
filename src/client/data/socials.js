@@ -1,8 +1,3 @@
-export const publicProfiles = {
-  linkedin: 'https://www.linkedin.com/in/asmi-paswan-95a014386/',
-  instagram: 'https://www.instagram.com/asmiish_/',
-  whatsapp: 'https://wa.me/917439570724',
-};
 export const socials = [
   [
     'linkedin',

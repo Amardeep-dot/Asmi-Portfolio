@@ -56,19 +56,16 @@ test('serves assembled templates, CSS, JavaScript, portrait and font assets', as
     'about',
     'services',
     'contact',
-    'navLinks',
+    'livingPortrait',
     'adminDialog',
   ])
     assert.match(html, new RegExp('id="' + id + '"'));
-  assert.doesNotMatch(html, /livingPortrait|asmi-seated|ASCII/);
-  assert.match(html, /href="#projects">Case studies/);
-  assert.match(html, /class="breeze"/);
   assert.doesNotMatch(html, /\{\{[a-z-]+\}\}/);
   for (const [path, type] of [
     ['/app.js', 'application/javascript'],
     ['/style.css', 'text/css'],
     ['/assets/hero/mountain-landscape.webp', 'image/webp'],
-    ['/assets/about/asmi.webp', 'image/webp'],
+    ['/assets/hero/asmi-seated.webp', 'image/webp'],
     ['/assets/fonts/Kanit-Black.ttf', 'font/ttf'],
   ]) {
     const asset = await send(path);

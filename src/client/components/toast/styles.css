@@ -3,20 +3,18 @@
   bottom: 24px;
   left: 50%;
   transform: translate(-50%, 18px);
-  background: var(--night);
-  color: var(--white);
+  background: #142b29;
+  color: white;
   z-index: 300;
-  padding: 12px 20px;
+  padding: 13px 20px;
   border-radius: 99px;
   opacity: 0;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
+  transition: all 0.3s;
   max-width: 85vw;
   pointer-events: none;
   text-align: center;
   font-size: 14px;
-  box-shadow: 0 5px 30px var(--shade);
+  box-shadow: 0 5px 30px #0003;
 }
 #toast.show {
   opacity: 1;

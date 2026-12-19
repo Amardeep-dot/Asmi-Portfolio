@@ -6,13 +6,6 @@ The GitHub CI workflow runs on pushes and pull requests, using a clean npm insta
 
 The release workflow repeats validation for tags matching `v*` (or a manual invocation) and packages a reproducible deployment archive. Production deployment is intentionally separated from CI so a test or unreviewed commit cannot accidentally change the live site's access policy.
 
-## Recording a release
-
-1. Update the package version and lockfile together. Add the changes and any migration steps to [the changelog](../CHANGELOG.md).
-2. Run `npm run check` and the manual checks in [Development](DEVELOPMENT.md). Push the reviewed commit to GitHub.
-3. Verify **Portfolio CI** for that exact commit. Tag it with the matching version, such as `v2.1.0`, and push the tag. Verify **Release package** and its archive in GitHub Actions.
-4. A tag identifies the source permanently. GitHub Actions retains downloadable artifacts according to repository settings. Produce a new version for subsequent fixes.
-
 ## ChatGPT Sites production
 
 This project is a server-backed Site. Keep the existing Site project identity and D1/R2 bindings in `.openai/hosting.json` unchanged when releasing to that Site. Use the supported Sites deployment workflow to publish the complete artifact:

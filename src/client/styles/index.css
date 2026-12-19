@@ -1,5 +1,3 @@
-/* Hallmark · redesign: restyle · hero: mountain landscape · nav: floating links · footer: interactive meadow
- * Give the project artwork more space than its controls. Keep the lime accent for primary actions. */
 @import './tokens.css';
 @import './base.css';
 @import '../components/navigation/styles.css';

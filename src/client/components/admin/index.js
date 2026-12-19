@@ -12,7 +12,7 @@ const surface = () => $('#adminContent');
 
 function adminHeader() {
   return (
-    '<h2>Portfolio editor</h2>' +
+    '<span class="eyebrow dark-label">Portfolio management</span><h2>Make it yours.</h2>' +
     '<p>Manage published projects and update contact information. Changes are saved to the portfolio.</p>' +
     '<div class="admin-toolbar"><button class="button ' +
     (mode === 'projects' ? 'solid' : 'outline') +
