@@ -1,9 +1,10 @@
 import { defaultProjects } from '../data/projects.js';
+import { publicProfiles } from '../data/socials.js';
 import { api } from './api.js';
 
 let state = {
   projects: structuredClone(defaultProjects),
-  contact: { email: '', linkedin: '', instagram: '', twitter: '', whatsapp: '', resume: '' },
+  contact: { email: '', twitter: '', resume: '', ...publicProfiles },
 };
 const listeners = new Set();
 export function getState() {
@@ -14,7 +15,12 @@ export function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 function publish(next) {
-  state = next;
+  // Older records predate the public profiles and stored blank strings.
+  const contact = { ...next.contact };
+  if (!contact.profilesConfigured) {
+    for (const [key, url] of Object.entries(publicProfiles)) contact[key] ||= url;
+  }
+  state = { ...next, contact };
   for (const listener of listeners) {
     try {
       listener(state);

@@ -27,4 +27,4 @@ Develop on a feature branch, for example `feature/update-portfolio`. Commit a sm
 
 Run `npm run format` before committing, then `npm run check`. Tests cover production asset routes, auth boundaries, project create/read/edit/remove, input validation and uploads. Test actual login using the designated admin account on the hosted site; do not spoof production identity.
 
-Manual QA checklist: desktop and phone widths, scrolling the showcase, filter controls, case study dialog, service expansion, portrait motion and reduced-motion settings, contact links, including keyboard focus and admin form save/upload.
+Manual QA checklist: desktop and phone widths, gallery controls and swiping, filter controls, case study dialog, service expansion, pointer response, pause/play and reduced-motion settings, contact links, including keyboard focus and admin form save/upload.

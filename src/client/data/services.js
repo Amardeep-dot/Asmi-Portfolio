@@ -1,38 +1,32 @@
 export const services = [
   [
-    '✳',
     'Creative strategy & direction',
-    'Turning brand goals into clear, compelling creative concepts, with a consistent message and visual direction.',
+    'I turn a campaign brief into a message, a visual direction and a plan for reaching the audience.',
     ['Campaign concepts', 'Art direction', 'Brand positioning', 'Audience research'],
   ],
   [
-    '◈',
     'Graphic design & branding',
-    'Creating thoughtful, distinctive visual assets that communicate the right message across print and digital.',
+    'I design visual identities, posters and ads for print and digital use.',
     ['Brand identity', 'Posters & ads', 'Digital creatives', 'Promotional materials'],
   ],
   [
-    '◎',
     'Social media marketing',
-    'Developing audience-focused campaigns and content strategies for authentic engagement across social channels.',
+    'I plan social campaigns, track audience responses and use them to refine the next round of posts.',
     ['Social strategy', 'Campaign planning', 'Engagement', 'Performance insights'],
   ],
   [
-    '▤',
     'Content planning & creation',
-    'Building content that is intentional, consistent and easy to execute, from the initial concept to the final asset.',
+    'I write copy and map out what to publish, where and when.',
     ['Content calendars', 'Copywriting', 'Creative concepts', 'Publishing plans'],
   ],
   [
-    '✦',
     'Marketing & promotion',
-    'Helping brands get their message out with cohesive promotional materials, launches and audience-focused campaigns.',
+    'I coordinate launches and create promotional materials for each channel.',
     ['Product launches', 'Brand awareness', 'Promotions', 'Campaign coordination'],
   ],
   [
-    '◇',
     'Customer & client relations',
-    'Connecting client needs with creative execution through attentive communication and organized project coordination.',
+    'I gather requirements, organise feedback and keep clients up to date.',
     [
       'Requirement gathering',
       'Client communication',

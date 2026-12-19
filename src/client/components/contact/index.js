@@ -1,19 +1,17 @@
 import { $, esc, safeUrl, icon } from '../../core/dom.js';
 import { socials } from '../../data/socials.js';
 import { toast } from '../toast/index.js';
-import { initMeadow } from './meadow.js';
 export function initContact() {
   $('#year').textContent = new Date().getFullYear();
-  initMeadow();
 }
 export function renderContact(state) {
-  const c = state.contact || {};
-  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email || '') ? c.email : '';
+  const contact = state.contact || {};
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email || '') ? contact.email : '';
   $('#contactAction').innerHTML = email
-    ? '<a class="button lime" href="mailto:' +
+    ? '<a class="button glass" href="mailto:' +
       esc(email) +
       '">Email me</a><button class="button glass" id="copyEmail">Copy email</button>'
-    : '<a class="button lime" href="#work">Explore my work</a>';
+    : '';
   if (email)
     $('#copyEmail').onclick = async () => {
       try {
@@ -23,27 +21,22 @@ export function renderContact(state) {
         toast(email);
       }
     };
-  let hasMissing = false;
   $('#socials').innerHTML = socials
     .map(([key, label, path]) => {
-      const href = safeUrl(c[key]);
-      if (!href) hasMissing = true;
+      const href = safeUrl(contact[key]);
       return href
-        ? '<a class="social" href="' +
+        ? '<a class="button ' +
+            (key === 'whatsapp' ? 'lime' : 'glass') +
+            '" href="' +
             esc(href) +
             '" target="_blank" rel="noopener noreferrer">' +
             icon(path) +
             esc(label) +
             '</a>'
-        : '<span class="social" aria-disabled="true" title="Profile link to be added">' +
-            icon(path) +
-            esc(label) +
-            '</span>';
+        : '';
     })
     .join('');
-  $('#socialNote').textContent =
-    hasMissing || !email ? 'Contact details and profile links will be added soon.' : '';
-  let resume = safeUrl(c.resume);
+  const resume = safeUrl(contact.resume);
   $('#resumeLink').hidden = !resume;
   if (resume) $('#resumeLink').href = resume;
 }

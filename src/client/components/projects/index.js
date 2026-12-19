@@ -1,6 +1,6 @@
-import { $, $$, esc, clamp, reducedMotion } from '../../core/dom.js';
+import { $, $$, esc } from '../../core/dom.js';
 import { getState } from '../../core/store.js';
-import { onScroll, requestScrollFrame } from '../../core/scroll.js';
+import { requestScrollFrame } from '../../core/scroll.js';
 import { openCase } from '../case-study/index.js';
 import { cell } from './art.js';
 
@@ -8,6 +8,7 @@ let activeFilter = 'All';
 export function renderProjects(state = getState()) {
   const filters = ['All', ...new Set(state.projects.map((project) => project.category))];
   if (!filters.includes(activeFilter)) activeFilter = 'All';
+  $('#filters').hidden = filters.length < 3;
   $('#filters').innerHTML = filters
     .map(
       (label) =>
@@ -28,30 +29,20 @@ export function renderProjects(state = getState()) {
   $('#projectStack').innerHTML = selected.length
     ? selected
         .map(
-          (project, index) =>
-            '<div class="project-shell" style="--index:' +
-            index +
-            '"><article class="project-card" data-theme="' +
-            esc(project.theme) +
-            '">' +
-            '<div class="project-head"><div class="project-meta"><div><div class="project-category">' +
-            esc(project.category) +
-            '</div><h3 class="project-title">' +
+          (project) =>
+            '<article class="study">' +
+            cell(project, 'secondary', project.images?.[1] ? 1 : 0) +
+            '<div><h3>' +
             esc(project.title) +
-            '</h3>' +
-            (project.demo ? '<span class="demo-tag">Illustrative concept</span>' : '') +
-            '</div></div>' +
-            '<button class="case-button" data-case="' +
-            esc(project.id) +
-            '">View project</button></div>' +
-            '<div class="project-mosaic"><div class="mosaic-small">' +
-            cell(project, 'secondary', 1) +
-            cell(project, 'tertiary', 2) +
-            '</div>' +
-            cell(project, 'primary', 0) +
-            '</div><p class="project-desc">' +
+            '</h3><p>' +
             esc(project.description) +
-            '</p></article></div>',
+            '</p>' +
+            (project.demo ? '<span class="demo-tag">Illustrative concept</span>' : '') +
+            '</div><button class="button solid" data-case="' +
+            esc(project.id) +
+            '" aria-label="Read case study for ' +
+            esc(project.title) +
+            '">Read case study</button></article>',
         )
         .join('')
     : '<div class="empty">No projects to display yet.</div>';
@@ -70,19 +61,5 @@ export function initProjects() {
   $('#projectStack').addEventListener('click', (event) => {
     const button = event.target.closest('[data-case]');
     if (button) openCase(button.dataset.case);
-  });
-  onScroll(() => {
-    const cards = $$('.project-shell');
-    if (innerWidth < 900 || innerHeight < 740 || reducedMotion()) {
-      cards.forEach((card) => card.style.removeProperty('transform'));
-      return;
-    }
-    cards.forEach((card, index) => {
-      const next = cards[index + 1];
-      let progress = 0;
-      if (next)
-        progress = clamp((innerHeight - next.getBoundingClientRect().top) / (innerHeight - 115));
-      card.style.transform = 'scale(' + (1 - progress * 0.055) + ')';
-    });
   });
 }

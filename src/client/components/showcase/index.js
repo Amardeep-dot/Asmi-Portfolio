@@ -1,66 +1,67 @@
-import { $, $$, esc, safeUrl, clamp, reducedMotion } from '../../core/dom.js';
-import { onScroll, requestScrollFrame } from '../../core/scroll.js';
-import { art } from '../projects/art.js';
+import { $, $$, esc } from '../../core/dom.js';
+import { getState } from '../../core/store.js';
+import { cell } from '../projects/art.js';
 import { openCase } from '../case-study/index.js';
-
-function tile(project, index) {
-  const source = safeUrl(project.images?.[index] || project.images?.[0]);
-  const variant = ['primary', 'secondary', 'tertiary'][index % 3];
-  return (
-    '<button class="showcase-tile" data-gallery-case="' +
-    esc(project.id) +
-    '" aria-label="View ' +
-    esc(project.title) +
-    '">' +
-    '<div class="showcase-art">' +
-    (source
-      ? '<img src="' + esc(source) + '" loading="lazy" alt="' + esc(project.title) + '">'
-      : art(project, variant)) +
-    '</div><span class="showcase-caption"><span>' +
-    esc(project.title) +
-    '</span><span>' +
-    esc(project.category) +
-    '</span></span></button>'
-  );
-}
-export function renderShowcase(state) {
-  const projects = state.projects.slice(0, 8);
-  const top = $('#galleryTop'),
-    bottom = $('#galleryBottom');
-  if (!projects.length) {
-    top.innerHTML = '<div class="showcase-empty">New creative projects will appear here.</div>';
-    bottom.innerHTML = '';
-    $('#showcaseNote').textContent = '';
+let current = 0;
+export function renderShowcase({ projects }) {
+  if (current >= projects.length) current = 0;
+  const project = projects[current];
+  $('.switcher').hidden = projects.length < 2;
+  const stage = $('#showcaseStage');
+  if (!project) {
+    stage.textContent = 'No projects to display yet.';
     return;
   }
-  const first = projects.flatMap((project) => [tile(project, 0), tile(project, 1)]);
-  const second = [...projects].reverse().flatMap((project) => [tile(project, 2), tile(project, 0)]);
-  top.innerHTML = first.join('');
-  bottom.innerHTML = second.join('');
-  $('#showcaseNote').textContent = projects.some((project) => project.demo)
-    ? 'Illustrative concepts are identified in their case studies.'
-    : '';
-  requestScrollFrame();
+  const details = project.demo || project.images?.some((url, i) => i > 0 && url);
+  stage.innerHTML =
+    '<button class="project-mosaic" aria-label="Open ' +
+    esc(project.title) +
+    ' case study">' +
+    cell(project, 'primary', 0) +
+    (details
+      ? '<div class="mosaic-small">' +
+        (project.demo || project.images[1] ? cell(project, 'secondary', 1) : '') +
+        (project.demo || project.images[2] ? cell(project, 'tertiary', 2) : '') +
+        '</div>'
+      : '') +
+    '</button><div class="caption"><h3>' +
+    esc(project.title) +
+    (project.demo ? ' <small>Concept</small>' : '') +
+    '</h3><a class="underlink" href="#projects">All case studies</a></div>';
 }
 export function initShowcase() {
   const stage = $('#showcaseStage');
-  const section = $('#work');
   stage.addEventListener('click', (event) => {
-    const tile = event.target.closest('[data-gallery-case]');
-    if (tile) openCase(tile.dataset.galleryCase);
+    if (event.target.closest('.project-mosaic')) openCase(getState().projects[current].id);
   });
-  onScroll(() => {
-    if (innerWidth <= 760 || innerHeight < 640 || reducedMotion()) {
-      $$('.showcase-row', stage).forEach((row) => row.style.removeProperty('--shift'));
-      return;
-    }
-    const bounds = section.getBoundingClientRect();
-    const range = Math.max(1, bounds.height - innerHeight);
-    const progress = clamp(-bounds.top / range);
-    $$('.showcase-row', stage).forEach((row, index) => {
-      const overflow = Math.max(0, row.scrollWidth - stage.clientWidth);
-      const distance = overflow * (index === 0 ? progress : 1 - progress);
-      row.style.setProperty('--shift', -distance + 'px');
-    });
-  });
+  $$('.switcher button').forEach(
+    (button) =>
+      (button.onclick = () => {
+        const state = getState(),
+          count = state.projects.length;
+        if (!count) return;
+        current = (current + Number(button.dataset.step) + count) % count;
+        renderShowcase(state);
+      }),
+  );
+  let start;
+  stage.addEventListener(
+    'touchstart',
+    (event) => {
+      start = event.touches[0];
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    'touchend',
+    (event) => {
+      if (!start) return;
+      const end = event.changedTouches[0],
+        dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5)
+        $('[data-step="' + (dx < 0 ? 1 : -1) + '"]').click();
+      start = null;
+    },
+    { passive: true },
+  );
 }

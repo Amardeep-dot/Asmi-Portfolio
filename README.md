@@ -1,6 +1,8 @@
 # Asmi — Creative Portfolio
 
-A cinematic personal portfolio for a creative strategist, graphic designer, marketer and customer executive. Built with modular browser-native components, an original living ASCII portrait, scroll-driven project showcases and a protected content editor.
+A cinematic personal portfolio for a creative strategist, graphic designer, marketer and customer executive. Built with modular browser-native components, interactive landscapes, a featured project gallery and a protected content editor.
+
+[Release history](CHANGELOG.md) · [Version 2.1.0](https://github.com/Amardeep-dot/Asmi-Portfolio/tree/v2.1.0)
 
 ## Quick start
 
@@ -25,7 +27,7 @@ Visit `http://localhost:3000`. The development server uses an in-memory database
 
 ```text
 assets/
-  hero/       Landscape and transparent source portrait
+  hero/       Mountain landscape
   about/      Personal photo
   contact/    Meadow landscape
   brand/      Brand assets
