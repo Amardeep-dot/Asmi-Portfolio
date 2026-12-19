@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Kanit;
+  src: url('/assets/fonts/Kanit-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Kanit;
+  src: url('/assets/fonts/Kanit-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Kanit;
+  src: url('/assets/fonts/Kanit-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --ink: #14252b;
+  --cream: #f3f2e9;
+  --lime: #d9f56b;
+  --forest: #233e36;
+  --white: #fbfcf6;
+  --font: Arial, Helvetica, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --display: Kanit, Arial, sans-serif;
+  --space-page: 6%;
+  --nav-height: 90px;
+}

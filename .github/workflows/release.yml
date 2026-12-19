@@ -1,0 +1,28 @@
+name: Release package
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Package reviewed release
+        run: |
+          cp -r drizzle dist/.openai/drizzle
+          tar -czf asmi-portfolio-release.tar.gz dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmi-portfolio-release
+          path: asmi-portfolio-release.tar.gz
+          if-no-files-found: error

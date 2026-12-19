@@ -1,0 +1,6 @@
+dist/
+node_modules/
+assets/
+drizzle/
+.openai/
+package-lock.json
